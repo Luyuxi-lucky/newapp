@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+dist/
+api/dist/
+
+# 数据库（含用户密码哈希，绝不能提交）
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# 云盘物理文件（用户上传的内容，绝不能提交）
+drive-files/
+drive-tmp/
+
+# 环境变量与本地配置
+.env
+.env.local
+
+# Electron 打包产物
+chatApp-win32-x64/
+chatApp-*/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/

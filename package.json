@@ -1,0 +1,63 @@
+{
+  "name": "chat-app",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "tsx watch api/server.ts",
+    "dev:client": "vite --host",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc --project api/tsconfig.json --noEmitOnError false",
+    "build:client": "vite build",
+    "start": "electron .",
+    "serve": "node api/dist/server.js",
+    "serve:build": "npm run build && node api/dist/server.js",
+    "pack": "electron-packager . chatApp --platform=win32 --arch=x64 --overwrite"
+  },
+  "build": {
+    "appId": "chat.app",
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "npmRebuild": false,
+  "dependencies": {
+    "@types/multer": "^2.3.0",
+    "@types/sqlite3": "^3.1.11",
+    "bcrypt": "^5.1.1",
+    "child_process": "^1.0.2",
+    "cors": "^2.8.6",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.294.0",
+    "multer": "^2.5.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.0",
+    "socket.io": "^4.6.1",
+    "socket.io-client": "^4.6.1",
+    "sqlite3": "^6.0.1",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.46",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.5.2",
+    "concurrently": "^8.2.2",
+    "electron": "^42.5.0",
+    "electron-builder": "^26.15.3",
+    "electron-packager": "^17.1.2",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
+  }
+}

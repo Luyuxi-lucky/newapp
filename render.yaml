@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: chat-app
+    runtime: node
+    plan: free
+    # 平台会自动执行：安装依赖 -> 编译后端 -> 构建前端（含云盘与方块大冒险静态资源）
+    buildCommand: npm install && npm run build
+    # 只启动后端（不要用 npm start，那会拉起 Electron）
+    startCommand: node api/dist/server.js
+    envVars:
+      # 自动生成随机 JWT 密钥，避免使用代码里的默认值
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: 20.18.0
+      # 服务器上不需要 Electron 运行时，跳过其二进制下载可显著加快部署
+      - key: ELECTRON_SKIP_BINARY_DOWNLOAD
+        value: "1"
+      # 管理员后台（/admin）用密码登录，密码保存在数据库里，默认 lucky150422，
+      # 首次启动后请到 /admin 的「安全设置」里改掉，不再需要 ADMIN_USER_ID。
+      # 下面这两项都只是可选的兼容开关：
+      # - key: ADMIN_USER_ID        # 仅当还想让某个聊天账号直接调备份接口时才需要
+      #   value: "替换为你的用户ID"
+      # - key: ZHIPU_API_KEY        # 智谱 AI Key，也可以直接在 /admin 的「AI 配置」里填
+      #   value: "替换为你的智谱 API Key"
+      # 代码运行（AI 生成的 C++ 在线编译执行）默认在公网关闭，保持安全。
+      # 千万不要在公网服务器设置 ALLOW_CODE_RUN=true（任何登录用户都能在服务器上跑代码）。
+      # - key: ALLOW_CODE_RUN
+      #   value: "false"
+
+    # 免费实例的磁盘是临时的：重新部署/重启后数据库和云盘文件会清空。
+    # 缓解办法：管理员在 /admin 手动下载备份，或让 Electron 客户端定时把备份存到本地。
+    # 若要服务端长期保留，升级到付费实例并取消下面注释（持久磁盘）：
+    # disk:
+    #   name: chat-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # envVars:
+    #   - key: DB_PATH
+    #     value: /var/data/database.sqlite
